@@ -12,6 +12,8 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23145246'/%3E%3Cpath d='M9 6h14v20H9z' fill='%23fff'/%3E%3Cpath d='M12 11h8M12 15h8M12 19h5' stroke='%23145246' stroke-width='1.6'/%3E%3C/svg%3E"
     />
+    <meta name="color-scheme" content="light dark" />
+    <script src="js/ui/theme.js"></script>
     <link rel="stylesheet" href="css/styles.css" />
     <script src="js/data/fonts.js" defer></script>
     <script src="js/data/samples.js" defer></script>
@@ -23,7 +25,10 @@
   <body>
     <div class="app">
       <main>
-        <h1>¿Cuántas páginas ocupará tu texto?</h1>
+        <header>
+          <h1>¿Cuántas páginas ocupará tu texto?</h1>
+          <button id="theme" type="button">Modo oscuro</button>
+        </header>
         <p class="intro">
           Cambia cualquier dato y el resultado se actualiza al momento. Todo se calcula en tu
           navegador, sin registro ni descargas.

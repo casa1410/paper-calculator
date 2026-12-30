@@ -1,14 +1,32 @@
 :root {
+  color-scheme: light;
   --ink: #14211e;
   --soft: #53645f;
   --line: #cbd5d1;
   --bg: #f5f8f7;
   --field: #fff;
   --mat: #145246;
+  --accent: #145246;
+  --edge: #84958f;
+  --focus: #1f8a74;
+  --paper: #fff;
   --mark: #f2d64b;
   --num:
     'Bahnschrift', 'DIN Alternate', 'Avenir Next Condensed', 'Roboto Condensed', 'Segoe UI',
     sans-serif;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #e6eeeb;
+  --soft: #a3b5af;
+  --line: #2f3d39;
+  --bg: #121917;
+  --field: #1b2522;
+  --mat: #0d3a31;
+  --accent: #1d7361;
+  --edge: #6d807a;
+  --focus: #4fc3a8;
+  --paper: #e8edeb;
 }
 * {
   box-sizing: border-box;
@@ -38,9 +56,30 @@ main {
   width: 100%;
   justify-self: end;
 }
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+#theme {
+  min-height: 44px;
+  padding: 9px 16px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: inherit;
+  background: var(--field);
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  cursor: pointer;
+}
 h1 {
+  flex: 1 1 260px;
   font: 600 clamp(1.9rem, 3.2vw, 2.6rem)/1.1 var(--num);
-  margin: 0 0 10px;
+  margin: 0;
   text-wrap: balance;
 }
 .intro {
@@ -90,7 +129,7 @@ textarea {
   font-weight: 400;
   color: inherit;
   background: var(--field);
-  border: 1px solid #84958f;
+  border: 1px solid var(--edge);
   border-radius: 5px;
   min-height: 44px;
 }
@@ -99,7 +138,7 @@ textarea {
   resize: vertical;
 }
 :focus-visible {
-  outline: 3px solid #1f8a74;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 .hint {
@@ -129,17 +168,17 @@ textarea {
 .seg span {
   display: block;
   padding: 9px 16px;
-  border: 1px solid #84958f;
+  border: 1px solid var(--edge);
   border-radius: 5px;
   background: var(--field);
 }
 .seg input:checked + span {
-  background: var(--mat);
-  border-color: var(--mat);
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
 }
 .seg input:focus-visible + span {
-  outline: 3px solid #1f8a74;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 #countBox input,
@@ -284,7 +323,7 @@ dd {
 
 /* Vista previa de la página (SVG) */
 .sheet-paper {
-  fill: #fff;
+  fill: var(--paper);
 }
 
 .sheet-margins {
@@ -299,5 +338,5 @@ dd {
 }
 
 .sheet-text {
-  fill: var(--ink);
+  fill: #14211e;
 }

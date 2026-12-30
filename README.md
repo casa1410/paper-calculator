@@ -23,6 +23,7 @@ paper-calculator/
 │   │   └── samples.js      Textos de ejemplo para estimar
 │   ├── core/layout.js      Cálculo de líneas y páginas, sin interfaz
 │   └── ui/
+│       ├── theme.js        Modo claro y oscuro
 │       ├── preview.js      Vista previa de la primera página
 │       └── app.js          Formulario y resultados
 ├── tests/layout.test.js    Pruebas del cálculo

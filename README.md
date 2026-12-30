@@ -1,12 +1,14 @@
 # Calculadora de páginas
 
+**Úsala aquí: https://paper-calculator-casa1410.web.app**
+
 Calcula cuántas páginas ocupará un documento o una historia según la cantidad de palabras, la fuente, el tamaño de letra, el interlineado, los márgenes, el papel y otros ajustes.
 
 Funciona por completo en el navegador, sin registro, sin instalación y sin enviar el texto a ningún servidor.
 
 ## Uso
 
-Abre `index.html` con doble clic. No hay que compilar ni instalar nada.
+Entra en https://paper-calculator-casa1410.web.app, o descarga el repositorio y abre `index.html` con doble clic. No hay que compilar ni instalar nada.
 
 ## Estructura
 

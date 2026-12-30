@@ -1,0 +1,13 @@
+{
+  "name": "paper-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Calcula cuántas páginas ocupará un documento según su texto y su formato.",
+  "scripts": {
+    "test": "node --test",
+    "fonts": "node tools/measure-fonts.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

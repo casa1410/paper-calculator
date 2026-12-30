@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calculadora de páginas</title>
+    <meta
+      name="description"
+      content="Calcula cuántas páginas ocupará tu documento o historia según palabras, fuente, tamaño, interlineado, márgenes y papel. Sin registro ni descargas."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23145246'/%3E%3Cpath d='M9 6h14v20H9z' fill='%23fff'/%3E%3Cpath d='M12 11h8M12 15h8M12 19h5' stroke='%23145246' stroke-width='1.6'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/data/fonts.js" defer></script>
+    <script src="js/data/samples.js" defer></script>
+    <script src="js/data/presets.js" defer></script>
+    <script src="js/core/layout.js" defer></script>
+    <script src="js/ui/preview.js" defer></script>
+    <script src="js/ui/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <main>
+        <h1>¿Cuántas páginas ocupará tu texto?</h1>
+        <p class="intro">
+          Cambia cualquier dato y el resultado se actualiza al momento. Todo se calcula en tu
+          navegador, sin registro ni descargas.
+        </p>
+        <form id="f" autocomplete="off">
+          <fieldset>
+            <legend>Texto</legend>
+            <div class="seg" role="radiogroup" aria-label="Cómo indicar el texto">
+              <label
+                ><input type="radio" name="mode" value="count" checked /><span
+                  >Sé cuántas palabras son</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="mode" value="paste" /><span>Pegar el texto</span></label
+              >
+            </div>
+            <div id="countBox" class="grid">
+              <label class="wide"
+                >Cantidad de palabras<input
+                  id="words"
+                  type="number"
+                  min="1"
+                  max="1000000"
+                  step="1"
+                  value="5000"
+                  inputmode="numeric"
+              /></label>
+              <label
+                >Idioma<select id="lang">
+                  <option value="es">Español</option>
+                  <option value="en">Inglés</option>
+                </select></label
+              >
+              <label
+                >Párrafos<select id="para">
+                  <option value="25">Muy cortos, con mucho diálogo</option>
+                  <option value="50">Cortos</option>
+                  <option value="90" selected>Medianos</option>
+                  <option value="160">Largos</option>
+                </select></label
+              >
+            </div>
+            <div id="pasteBox" hidden>
+              <label
+                >Tu texto<textarea
+                  id="text"
+                  placeholder="Pega aquí tu documento o historia"
+                ></textarea>
+              </label>
+              <p class="hint">
+                El texto no sale de tu dispositivo. Las líneas en blanco también ocupan espacio,
+                igual que en Word.
+              </p>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Formato</legend>
+            <div class="grid">
+              <label class="wide"
+                >Empezar con un formato conocido<select id="preset">
+                  <option value="">Personalizado</option>
+                  <option value="word">Documento sencillo</option>
+                  <option value="apa">Trabajo académico (APA 7)</option>
+                  <option value="ms">Manuscrito para editorial</option>
+                  <option value="novel">Novela impresa, 14 × 21 cm</option>
+                </select></label
+              >
+              <label class="wide">Fuente<select id="font"></select></label>
+              <label
+                >Tamaño de letra (pt)<input
+                  id="size"
+                  type="number"
+                  min="4"
+                  max="96"
+                  step="0.5"
+                  value="12"
+              /></label>
+              <label
+                >Interlineado<select id="spacing">
+                  <option value="1">Sencillo (1,0)</option>
+                  <option value="1.15">1,15</option>
+                  <option value="1.5" selected>1,5</option>
+                  <option value="2">Doble (2,0)</option>
+                  <option value="custom">Otro</option>
+                </select></label
+              >
+              <label id="customBox" hidden
+                >Interlineado (líneas)<input
+                  id="custom"
+                  type="number"
+                  min="0.5"
+                  max="5"
+                  step="0.05"
+                  value="1.25"
+              /></label>
+              <label
+                >Espacio tras párrafo (pt)<input
+                  id="after"
+                  type="number"
+                  min="0"
+                  max="72"
+                  step="1"
+                  value="8"
+              /></label>
+              <label
+                >Sangría inicial (cm)<input
+                  id="indent"
+                  type="number"
+                  min="0"
+                  max="8"
+                  step="0.01"
+                  value="0"
+              /></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Página</legend>
+            <div class="grid">
+              <label class="wide"
+                >Tamaño de papel<select id="paper">
+                  <option value="21.59x27.94">Carta, 21,59 × 27,94 cm</option>
+                  <option value="21x29.7">A4, 21 × 29,7 cm</option>
+                  <option value="21.59x35.56">Legal, 21,59 × 35,56 cm</option>
+                  <option value="21.59x33.02">Oficio, 21,59 × 33,02 cm</option>
+                  <option value="14.8x21">A5, 14,8 × 21 cm</option>
+                  <option value="14x21">Libro, 14 × 21 cm</option>
+                  <option value="15.24x22.86">Libro, 15,24 × 22,86 cm (6 × 9″)</option>
+                  <option value="custom">Otro tamaño</option>
+                </select></label
+              >
+              <label
+                >Orientación<select id="orient">
+                  <option value="p">Vertical</option>
+                  <option value="l">Horizontal</option>
+                </select></label
+              >
+              <label
+                >Columnas<select id="cols">
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                </select></label
+              >
+              <label class="pc" hidden
+                >Ancho (cm)<input id="pw" type="number" min="3" max="100" step="0.01" value="17"
+              /></label>
+              <label class="pc" hidden
+                >Alto (cm)<input id="ph" type="number" min="3" max="100" step="0.01" value="24"
+              /></label>
+              <label
+                >Margen superior (cm)<input
+                  id="mt"
+                  type="number"
+                  min="0"
+                  max="20"
+                  step="0.01"
+                  value="2.54"
+              /></label>
+              <label
+                >Margen inferior (cm)<input
+                  id="mb"
+                  type="number"
+                  min="0"
+                  max="20"
+                  step="0.01"
+                  value="2.54"
+              /></label>
+              <label
+                >Margen izquierdo (cm)<input
+                  id="ml"
+                  type="number"
+                  min="0"
+                  max="20"
+                  step="0.01"
+                  value="2.54"
+              /></label>
+              <label
+                >Margen derecho (cm)<input
+                  id="mr"
+                  type="number"
+                  min="0"
+                  max="20"
+                  step="0.01"
+                  value="2.54"
+              /></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Capítulos, imágenes y extras</legend>
+            <div class="grid">
+              <label
+                >Capítulos<input id="chapters" type="number" min="0" max="500" step="1" value="0"
+              /></label>
+              <label
+                >Cada capítulo empieza<select id="newpage">
+                  <option value="1">En página nueva</option>
+                  <option value="0">A continuación</option>
+                </select></label
+              >
+              <label
+                >Título de capítulo (líneas)<input
+                  id="head"
+                  type="number"
+                  min="0"
+                  max="30"
+                  step="1"
+                  value="3"
+              /></label>
+              <label
+                >Imágenes o tablas<input
+                  id="images"
+                  type="number"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  value="0"
+              /></label>
+              <label
+                >Tamaño de cada una<select id="imgsize">
+                  <option value="0.25">¼ de página</option>
+                  <option value="0.33">⅓ de página</option>
+                  <option value="0.5">½ página</option>
+                  <option value="1">Página completa</option>
+                </select></label
+              >
+              <label
+                >Páginas aparte<input
+                  id="extra"
+                  type="number"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  value="0"
+              /></label>
+            </div>
+            <p class="hint">
+              En «Páginas aparte» suma la portada, el índice, la bibliografía y las páginas en
+              blanco.
+            </p>
+          </fieldset>
+        </form>
+      </main>
+      <aside id="result" aria-label="Resultado">
+        <div class="sticky">
+          <div>
+            <div class="big" role="status">
+              <strong id="pages">0</strong><span id="unit">páginas</span>
+            </div>
+            <p id="range"></p>
+          </div>
+          <p id="error" role="alert" hidden></p>
+          <dl>
+            <div>
+              <dt>palabras por página</dt>
+              <dd id="wpp"></dd>
+            </div>
+            <div>
+              <dt>líneas por página</dt>
+              <dd id="lpp"></dd>
+            </div>
+            <div>
+              <dt>palabras en total</dt>
+              <dd id="total"></dd>
+            </div>
+            <div>
+              <dt>hojas a doble cara</dt>
+              <dd id="leaves"></dd>
+            </div>
+          </dl>
+          <div class="sheet">
+            <svg id="svg" role="img" aria-label="Vista previa de la primera página de texto"></svg>
+            <p id="cap"></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <a id="bar" href="#result"></a>
+  </body>
+</html>
